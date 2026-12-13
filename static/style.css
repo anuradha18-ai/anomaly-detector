@@ -1,0 +1,37 @@
+:root { --bg:#f5f6fa; --card:#fff; --text:#1f2430; --muted:#6b7280; --accent:#2563eb; --bad:#dc2626; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12151c; --card:#1b1f2a; --text:#e6e8ee; --muted:#9aa1b2; --accent:#60a5fa; --bad:#f87171; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--text); }
+header { padding:1.2rem 2rem 0; }
+header h1 { margin:0; font-size:1.5rem; }
+header p { margin:.2rem 0 0; color:var(--muted); }
+main { display:grid; grid-template-columns:300px 1fr; gap:1rem; padding:1rem 2rem 2rem; }
+@media (max-width:860px) { main { grid-template-columns:1fr; padding:1rem; } }
+.panel, .results { background:var(--card); border-radius:10px; padding:1rem 1.2rem; box-shadow:0 1px 3px #0002; }
+.panel h2 { font-size:1rem; margin:1.2rem 0 .4rem; color:var(--accent); }
+.panel h2:first-child { margin-top:0; }
+label { display:block; margin:.7rem 0 .2rem; font-weight:600; }
+select, input[type=file] { width:100%; padding:.4rem; background:var(--bg); color:var(--text);
+  border:1px solid #8884; border-radius:6px; }
+input[type=range] { width:100%; accent-color:var(--accent); }
+small { color:var(--muted); display:block; }
+.features label { font-weight:400; margin:.1rem 0; }
+.status { padding:.5rem .8rem; border-radius:6px; background:var(--bg); color:var(--muted); margin-bottom:.8rem; }
+.status.error { color:var(--bad); }
+.stats { display:flex; gap:1rem; margin-bottom:.5rem; }
+.stats div { flex:1; background:var(--bg); border-radius:8px; padding:.5rem; text-align:center; color:var(--muted); }
+.stats span { display:block; font-size:1.5rem; font-weight:700; color:var(--text); }
+.plot { height:430px; } .plot.short { height:240px; }
+.table-head { display:flex; justify-content:space-between; align-items:center; }
+.table-head h2 { font-size:1rem; }
+button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:.45rem .8rem; cursor:pointer; }
+.scroll { max-height:260px; overflow:auto; }
+table { border-collapse:collapse; width:100%; font-size:.85rem; }
+th, td { padding:.3rem .6rem; text-align:right; border-bottom:1px solid #8883; }
+th { position:sticky; top:0; background:var(--card); }
+
+.eval { margin-bottom:.8rem; } .eval h2 { font-size:1rem; margin:.2rem 0 .4rem; }
+.eval small { margin-top:.3rem; }
+.why { text-align:left; color:var(--muted); white-space:nowrap; }

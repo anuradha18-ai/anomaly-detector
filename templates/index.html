@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isolation Forest Anomaly Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+  <header>
+    <h1>Isolation Forest Anomaly Detector</h1>
+    <p>Pick a sample or upload a CSV, then tune the sliders. Results update live.</p>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <h2>1. Data</h2>
+      <label for="sample">Example dataset</label>
+      <select id="sample">
+        <option value="">— choose —</option>
+        {% for s in samples %}<option value="{{ s }}">{{ s.replace('_', ' ') }}</option>{% endfor %}
+      </select>
+      <label for="file">…or upload a CSV (max 5 MB)</label>
+      <input type="file" id="file" accept=".csv">
+
+      <h2>2. Model</h2>
+      <label for="contamination">Contamination: <b id="contamination-val">0.05</b></label>
+      <input type="range" id="contamination" min="0.01" max="0.5" step="0.01" value="0.05">
+      <small>Expected share of anomalies. Higher flags more points.</small>
+
+      <label for="n_estimators">Estimators: <b id="n_estimators-val">100</b></label>
+      <input type="range" id="n_estimators" min="10" max="500" step="10" value="100">
+      <small>Number of trees. More is more stable but slower.</small>
+
+      <h2>3. View</h2>
+      <label for="x-axis">X axis</label><select id="x-axis"></select>
+      <label for="y-axis">Y axis</label><select id="y-axis"></select>
+      <label>Features used by the model</label>
+      <div id="features" class="features"><small>Load a dataset first.</small></div>
+    </aside>
+
+    <section class="results">
+      <div id="status" class="status">Choose a dataset to begin.</div>
+      <div id="stats" class="stats" hidden>
+        <div><span id="stat-rows">0</span>Rows</div>
+        <div><span id="stat-anoms">0</span>Anomalies</div>
+        <div><span id="stat-pct">0%</span>Flagged</div>
+      </div>
+      <div id="eval" class="eval" hidden></div>
+      <div id="scatter" class="plot"></div>
+      <div id="histogram" class="plot short"></div>
+      <div id="table-wrap" hidden>
+        <div class="table-head">
+          <h2>Top anomalies</h2>
+          <button id="download">Download results CSV</button>
+        </div>
+        <div class="scroll"><table id="table"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
