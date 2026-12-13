@@ -1,7 +1,6 @@
 # Isolation Forest Anomaly Detector
 
 > **Live demo:** https://anomaly-detector-jhn1.onrender.com 
-> Screenshots: save them in `docs/` and link them here.
 
 An interactive web tool that finds outliers in tabular data with scikit-learn's **Isolation Forest**.
 Upload a CSV (or pick an example), move the sliders, and the Plotly charts update live, no page refresh.
@@ -87,3 +86,29 @@ generate_samples.py Recreates sample_data/*.csv
 templates/ static/  UI (HTML, CSS, JS with Plotly)
 tests/              pytest suite (run in CI via .github/workflows)
 ```
+
+## Screenshots
+
+**Contamination 0.04 (matches the true anomaly rate)**
+
+![Contamination 0.04](docs/contamination-004.png)
+
+**Contamination 0.03**
+
+![Contamination 0.03](docs/contamination-003.png)
+
+**Contamination 0.02 (too low)**
+
+![Contamination 0.02](docs/contamination-002.png)
+
+**Detected anomalies**
+
+![Detected anomalies](docs/detected-anomalies.png)
+
+**Threshold and CSV results**
+
+![Threshold and CSV results](docs/threshold-and-csv-results.png)
+
+**Quality control dataset**
+
+![Quality control dataset](docs/quality-control-dataset.png)
